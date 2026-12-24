@@ -66,6 +66,7 @@ jobs:
         run: |
           git config user.name "Buffer Automation Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add automation/pipeline/state.json automation/pipeline/topics.json automation/pipeline/strategy_state.json automation/pipeline/reach_report.md
+          git add automation/pipeline/state.json automation/pipeline/topics.json automation/pipeline/strategy_state.json
+          [ -f automation/pipeline/reach_report.md ] && git add automation/pipeline/reach_report.md || true
           git commit -m "chore: update 1/day peak queue and reach strategy [skip ci]" || echo "No state changes to commit"
           git push
