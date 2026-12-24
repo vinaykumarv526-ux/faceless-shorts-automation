@@ -835,8 +835,169 @@ PROCEDURAL_THEMES = [
 ]
 
 
-def get_next_fresh_topic(state, topics_pool=None):
-    """Returns a guaranteed-fresh topic that has NEVER been scheduled or published before."""
+# High-stakes curiosity topics designed for maximum Shorts Shelf 0-2s retention
+HIGH_STAKES_TOPICS = [
+    _make_topic(
+        "whatif_sleep_5days", "WHAT_IF_SURVIVAL_3D", "thermal",
+        "What Happens If You Stay Awake for 5 Days Straight? #shorts",
+        "After 72 hours without sleep, your brain starts shutting off pieces of itself while your eyes stay open.",
+        ["shorts", "whatif", "humanbody", "science", "insidelogic"],
+        "5 DAYS NO SLEEP", "[BODY SURVIVAL X-RAY]", "MICRO-SLEEP SHUTDOWNS",
+        "120 HR", "MICRO-SLEEPS BEGIN", "HALLUCINATIONS PEAK",
+        "ASSUMPTION: JUST COFFEE HELPS", "ADENOSINE STORM", "BRAIN BEGINS HALLUCINATING",
+        "CORTEX SHUTDOWN", "SYNAPTIC CLEANUP", "WASTE TOXINS BUILD", "MICRO-NAP INJECTION",
+        "REACTION DROP -400%", "AMYGDALA HYPER-PANIC",
+        "HEART RATE +18 BPM", "SYSTEM [CRITICAL]",
+        "72 HRS", "MICRO-SLEEP THRESHOLD", "FIRST SLEEP RESTORES BRAIN",
+        "NEURAL RECOVERY", "SLEEP IS MANDATORY",
+        [
+            ("Skip sleep for five days straight and your brain starts forcing secret shutdowns while you are wide awake.", "FIVE DAYS *NO SLEEP | BRAIN FORCES *SHUTDOWN"),
+            ("Most people think chugging espresso simply resets the tired clock back to zero.", "ASSUME *ESPRESSO | RESETS YOUR *BRAIN?"),
+            ("By hour forty eight, caffeine blocks tired receptors while stress cortisol floods your bloodstream.", "CORTISOL *FLOODS | RECEPTORS *FAIL!"),
+            ("Behind your forehead, toxic beta-amyloid waste builds up between firing neurons.", "TOXIC *WASTE | CLOGS *NEURONS"),
+            ("Because your brain only washes that toxic fluid during deep non-REM sleep cycles.", "DEEP *SLEEP | WASHES *BRAIN"),
+            ("So at hour seventy two, whole patches of your cortex power down for five-second micro-sleeps.", "FIVE SECOND *MICRO-SLEEPS | EYES *OPEN"),
+            ("At day five, dreams bleed directly into waking vision, triggering realistic shadow hallucinations.", "DREAMS *BLEED | SHADOW *HALLUCINATIONS"),
+            ("One single night of deep sleep cuts that toxic waste back down by nearly sixty percent.", "ONE DEEP *NIGHT | CLEARS *60%"),
+            ("So exhaustion isn't willpower failure: it is your brain pulling the emergency breaker before breakdown.", "EMERGENCY *BREAKER | SAVES YOUR *BRAIN"),
+        ],
+        accent="#F97316",
+    ),
+    _make_topic(
+        "whatif_mariana_drop", "WHAT_IF_SURVIVAL_3D", "fluid",
+        "What If You Fell to the Bottom of the Mariana Trench? #shorts",
+        "At 11,000 meters down, ocean water weighs 1,000 times more than air at sea level.",
+        ["shorts", "whatif", "ocean", "science", "insidelogic"],
+        "11,000M CRUSH", "[EXTREME PRESSURE X-RAY]", "1,086 BAR IMPLOSION",
+        "1,086x", "AIR CAVITIES COLLAPSE", "INSTANT TITANIUM FORCE",
+        "ASSUMPTION: SWIMMING DOWN", "LUNGS SNAP SHUT", "EIGHT TONS PER INCH",
+        "PRESSURE LOCK", "AIR COMPRESSION", "CHEST CRUSH PHASE", "LIQUID INCOMPRESSIBLE",
+        "HYDROSTATIC SPIKE", "ZERO SURVIVABLE AIR",
+        "TEMP: 2 DEGREES C", "PRESSURE [108.6 MPA]",
+        "0.04S", "IMPLOSION SPEED", "ONLY STEEL SPHERES SURVIVE",
+        "LIQUID RESISTS CRUSH", "AIR ALWAYS LOSES",
+        [
+            ("Drop straight into the Mariana Trench and the ocean hits with eight tons on every square inch.", "EIGHT TONS *PER INCH | IN THE *TRENCH"),
+            ("Most people think deep water simply squashes your whole body flat like a pancake.", "ASSUME *WATER | FLATTENS YOUR *SKIN?"),
+            ("Instead, liquids resist compression while every air pocket inside your ribs implodes instantly.", "AIR POCKETS *IMPLODE | IN *MILLISECONDS!"),
+            ("Water is seventy percent of your cells, so muscles actually match the rising water load.", "MUSCLES MATCH *LOAD | AIR DOES *NOT"),
+            ("Your lungs, sinuses, and eardrums hold gas that shrinks to one percent volume at eleven kilometers.", "LUNGS SHRINK *99% | AT *BOTTOM"),
+            ("Titanium research spheres stay round only because zero flat walls allow uneven stress.", "TITANIUM *SPHERE | SPREADS THE *FORCE"),
+            ("Down near two degrees Celsius, deep snailfish survive only because they ditched swim bladders completely.", "SNAILFISH *SURVIVE | ZERO *GAS"),
+            ("Their gelatinous tissues carry zero trapped air bubbles across eleven hundred atmospheres.", "ZERO *BUBBLES | 1,100 *ATMOSPHERES"),
+            ("So the ocean doesn't crush muscle and bone first: it hunts down every pocket of trapped air.", "HUNTS *TRAPPED AIR | NOT SOLID *WATER"),
+        ],
+        accent="#F97316",
+    ),
+    _make_topic(
+        "whatif_elevator_snap", "WHAT_IF_SURVIVAL_3D", "mechanical",
+        "What Should You Actually Do Inside a Falling Elevator? #shorts",
+        "Jumping right before impact won't save you—only one strange position spreads the G-force.",
+        ["shorts", "whatif", "survival", "physics", "insidelogic"],
+        "FREEFALL TRAP", "[SURVIVAL PHYSICS]", "WHY JUMPING FAILS",
+        "60 MPH", "FALL SPEED RISES", "JUMPING IS TOO SLOW",
+        "ASSUMPTION: JUMP AT BOTTOM", "LEGS SHATTER FIRST", "TIMING IS IMPOSSIBLE",
+        "FLAT LIE FLOOR", "SPINE DISTRIBUTION", "KNEES BENT = TRAP", "FLAT = MAX AREA",
+        "G-FORCE SPREAD", "CENTRIFUGAL CABLE BRAKE",
+        "8 STEEL CABLES", "BRAKES [ENGAGE]",
+        "99.9%", "BRAKE CATCH RATE", "GOVERNOR CLAMPS RAILS",
+        "SPREAD THE IMPACT", "NEVER STAND OR JUMP",
+        [
+            ("If an elevator falls, jumping at the last millisecond is the worst mistake you can make.", "WHY *JUMPING | FAILS IN *FREEFALL"),
+            ("Most movies show heroes leaping upward to cancel sixty miles per hour of downward speed.", "MOVIE *MYTH | CANCELING *SPEED?"),
+            ("A human jump only pushes upward at four miles per hour—leaving fifty six straight into your skull.", "FOUR MPH *UP | FIFTY SIX *DOWN!"),
+            ("Worst of all, standing locks every ounce of kinetic force directly through your shin bones and spine.", "STANDING *LOCKS | FORCE ON *SPINE"),
+            ("The physics trick is lying flat on your back in the exact center of the elevator floor.", "LIE *FLAT | CENTER OF *FLOOR"),
+            ("Spreading your body across maximum floor area cuts lethal impact force per square inch dramatically.", "MAX *SURFACE AREA | CUTS *PRESSURE"),
+            ("Even better: real elevators hang on eight steel cables where even one holds the entire cab.", "EIGHT *CABLES | EACH HOLDS *ALL"),
+            ("Plus centrifugal speed governors mechanically slam steel wedges into rails the instant speed spikes.", "SPEED *GOVERNOR | LOCKS *RAILS"),
+            ("So modern elevators almost never plummet—but if physics breaks, lying completely flat saves your spine.", "LIE *FLAT | SPREAD THE *G-FORCE"),
+        ],
+        accent="#F97316",
+    ),
+    _make_topic(
+        "noir_ghost_plane", "UNSOLVED_MYSTERY_NOIR", "waves",
+        "Why Planes Vanished Over This Exact Pacific Triangle #shorts",
+        "For decades pilots lost compass bearings and radio lock miles from any storm—until radar revealed why.",
+        ["shorts", "mystery", "aviation", "science", "insidelogic"],
+        "SILENT ZONE", "[AVIATION MYSTERY]", "ZERO RADIO CONTACT",
+        "120 MI", "COMPASS DRIFTS 18 DEG", "NO STATIC WARNING",
+        "ASSUMPTION: ALIEN PORTAL", "PILOT DISORIENTATION", "SEA-AIR LAYER FLIP",
+        "MAGNETIC ANOMALY", "THERMAL DUCTING", "SIGNAL BENT AWAY", "FALSE HORIZON LOCK",
+        "METHANE BUBBLE ZONE", "VHF RADIO DEAD SPOT",
+        "SIGNAL DROP -95%", "ANOMALY [DETECTED]",
+        "18 DEG", "MAGNETIC PULL", "SATELLITE GPS SOLVED IT",
+        "PHYSICS HID THE TRUTH", "NOT SUPERNATURAL",
+        [
+            ("Before GPS existed, dozens of pilots reported compasses spinning wildly over calm ocean miles from storms.", "COMPASSES *SPUN | OVER CALM *OCEAN"),
+            ("Most legends blamed cursed triangles or hidden underwater UFO bases below the waves.", "POPULAR *MYTH | CURSED *TRIANGLES?"),
+            ("In dead-calm twilight over open sea, missing horizon lines quietly trigger fatal spatial illusions.", "NO *HORIZON | FATAL *ILLUSION!"),
+            ("Simultaneously, sharp magnetic crust anomalies underwater pull iron compass needles up to eighteen degrees off.", "CRUST *ANOMALIES | PULL *COMPASSES"),
+            ("Thermal atmospheric layers act like an inverted mirror, bending straight VHF radio beams up into space.", "THERMAL *MIRROR | BENDS *RADIO"),
+            ("Even worse, violent clear-air microbursts fall out of cloudless sky faster than old wings recover.", "CLEAR AIR *BURSTS | DROP *PLANES"),
+            ("Sinking pilots trusted failing mechanical needles instead of true satellite ground positions.", "OLD *NEEDLES | BETRAYED *PILOTS"),
+            ("Once ring-laser gyros and triple GPS arrived, unexplained disappearances along that route dropped nearly to zero.", "TRIPLE *GPS | SOLVED THE *ZONE"),
+            ("So the ocean never swallowed planes by magic: invisible physics stacked four deadly illusions at once.", "FOUR *ILLUSIONS | HID IN *PHYSICS"),
+        ],
+        accent="#F43F5E",
+    ),
+    _make_topic(
+        "noir_tibet_no_fly", "UNSOLVED_MYSTERY_NOIR", "fluid",
+        "Why Passenger Jets Refuse to Fly Over Tibet #shorts",
+        "Look at live flight radar and every airliner curves around this massive empty hole—for one chilling reason.",
+        ["shorts", "mystery", "aviation", "geography", "insidelogic"],
+        "EMPTY SKY HOLE", "[AVIATION ANOMALY]", "ZERO JETS OVER TIBET",
+        "16,000 FT", "NO EMERGENCY DESCENT", "OXYGEN RUNS OUT FIRST",
+        "ASSUMPTION: AIRSPACE BAN", "OXYGEN EXHAUSTION", "NO SAFE LOW AIR",
+        "HYPOXIA TIMER", "CABIN LOSS RULE", "22 MIN OXYGEN", "10 MIN SAFE ALTITUDE",
+        "TERRAIN CEILING 15K FT", "ESCAPE CORRIDOR LOCKED",
+        "WIND SHEAR 120 KT", "TERRAIN [CRITICAL]",
+        "15 MIN", "MAX MASK AIR", "JETS ROUTE AROUND PLATEAU",
+        "ZERO SAFE DIVERT", "MOUNTAINS BLOCK DESCENT",
+        [
+            ("Check any live flight map and you will notice almost zero passenger jets ever cross Tibet.", "ZERO *JETS | CROSS *TIBET"),
+            ("Most travelers assume strict military airspace rules keep commercial airlines out of the region.", "ASSUME *MILITARY | BANS *FLIGHTS?"),
+            ("Wait until a cabin decompresses: masks only hold fifteen minutes of breathable emergency oxygen.", "FIFTEEN *MINUTES | MASK *OXYGEN!"),
+            ("Normal jets dive straight to ten thousand feet within four minutes so passengers breathe raw outside air.", "STANDARD *RULE | DIVE TO *10,000 FT"),
+            ("Across the Tibetan Plateau, solid rock peaks sit higher than fifteen thousand feet everywhere.", "GROUND *PEAKS | SIT ABOVE *15,000 FT"),
+            ("If pilots dive, they crash into granite mountains; if they stay high, passengers suffocate.", "DIVE *CRASHES | STAYING *SUFFOCATES"),
+            ("Extreme mountain jet-stream waves also slam high wings with sudden severe clear-air turbulence.", "JET *WAVES | SLAM *WINGS"),
+            ("Zero flat runways lie within safe glide distance if both engines fail simultaneously.", "ZERO *RUNWAYS | IN *GLIDE RANGE"),
+            ("So airlines avoid Tibet for survival math: there is nowhere safe to drop when cabin air leaks.", "NOWHERE TO *DROP | IF AIR *LEAKS"),
+        ],
+        accent="#F43F5E",
+    ),
+    _make_topic(
+        "myth_lightning_car", "MYTH_BUSTING_XRAY", "circuit",
+        "Why Rubber Tires Don't Actually Protect You From Lightning #shorts",
+        "If 300 million volts just crossed two miles of air, half an inch of rubber isn't stopping anything.",
+        ["shorts", "mythbuster", "physics", "lightning", "insidelogic"],
+        "RUBBER TIRE MYTH", "[MYTH-BUSTER X-RAY]", "300 MILLION VOLTS",
+        "300M V", "RUBBER FAILS INSTANTLY", "METAL SHELL SAVES YOU",
+        "ASSUMPTION: TIRES INSULATE", "30,000 AMPS HIT", "ARC JUMPS AROUND RUBBER",
+        "FARADAY CAGE", "SKIN EFFECT FLOW", "STAYS ON OUTSIDE", "EXITS THROUGH RIM",
+        "ZERO INTERIOR FIELD", "SKIN CURRENT SHELL",
+        "TEMP: 50,000 DEG F", "CAGE [PROTECTED]",
+        "100%", "SHELL SHUNTED", "STEEL ROOF CARRIES CHARGE",
+        "METAL CAGE SAVES", "NOT RUBBER TIRES",
+        [
+            ("Everyone swears rubber tires protect cars from lightning—except physics proves rubber is completely useless.", "RUBBER *TIRES | DON'T STOP *LIGHTNING"),
+            ("You grew up hearing rubber is an electrical insulator so the bolt stays locked inside your roof.", "CHILDHOOD *MYTH | RUBBER *INSULATES?"),
+            ("Lightning already jumped three miles of insulating air—half an inch of wet rubber explodes instantly.", "JUMPED THREE *MILES | RUBBER *BURSTS!"),
+            ("What keeps you alive is the welded steel body wrapping around you like a Faraday cage.", "STEEL *SHELL | FARADAY *CAGE"),
+            ("High-frequency lightning current prefers traveling only along the outer metal skin of the car.", "SKIN *EFFECT | STAYS *OUTSIDE"),
+            ("Charge flows cleanly around doors, down the frame, and arcs past tires straight into wet pavement.", "FLOWS AROUND *YOU | INTO *GROUND"),
+            ("Inside the hollow cabin, opposite electric forces cancel completely to nearly zero volts.", "INSIDE *CABIN | NEARLY *ZERO VOLTS"),
+            ("Touch no bare metal radio frames or door handles, because skin current fries exterior wiring.", "HANDS OFF *METAL | CABIN *SAFE"),
+            ("So convertibles kill while steel roofs protect: not because of rubber tires, but because you sit inside metal.", "INSIDE *METAL | NOT *RUBBER"),
+        ],
+        accent="#10B981",
+    ),
+]
+
+
+def get_next_fresh_topic(state, topics_pool=None, active_method=None):
+    """Returns a guaranteed-fresh topic matched to active_method when available."""
     used_ids = set(state.get("used_topic_ids", []))
     used_titles = set(state.get("used_titles", []))
 
@@ -845,6 +1006,15 @@ def get_next_fresh_topic(state, topics_pool=None):
             used_ids.add(slot_info["topic_id"])
         if "title" in slot_info:
             used_titles.add(slot_info["title"].lower().strip())
+
+    # 0. Prefer high-stakes topics matching active_method first, then any unused high-stakes topic
+    if active_method:
+        for t in HIGH_STAKES_TOPICS:
+            if t.get("niche") == active_method and t["id"] not in used_ids and t["title"].lower().strip() not in used_titles:
+                return t
+    for t in HIGH_STAKES_TOPICS:
+        if t["id"] not in used_ids and t["title"].lower().strip() not in used_titles:
+            return t
 
     # 1. Pick from curated unique architectural library
     for t in FRESH_TOPICS:

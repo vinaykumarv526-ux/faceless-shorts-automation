@@ -14,6 +14,9 @@ export function buildShots(script = {}) {
 
   const bp = script.blueprint || {};
   const theme = bp.visual_theme || (bp.cut1_badge && bp.cut1_badge.includes('BATTERY') ? 'battery' : 'mechanical');
+  const BG1 = bp.bg_color || C.navy;
+  const BG2 = bp.bg_color2 || '#0B1524';
+  const ACC = bp.accent_color || C.cyan;
 
   function safeWord(word, lineIdx, defaultFraction = 0.45) {
     try {
@@ -37,9 +40,9 @@ export function buildShots(script = {}) {
     add({
       id: 'S01', at: st, cam: [DIAG_CX, DIAG_CY],
       draw(lt) {
-        ctx.fillStyle = C.navy; ctx.fillRect(0, 0, W, H);
-        K.drawGrid(0.12, C.cyan);
-        K.pill(badge, DIAG_CX, 280, 28, '#0E1A2B', C.cyan);
+        ctx.fillStyle = BG1; ctx.fillRect(0, 0, W, H);
+        K.drawGrid(0.12, ACC);
+        K.pill(badge, DIAG_CX, 280, 28, '#0E1A2B', ACC);
 
         if (theme === 'battery') {
           let pct = lt < tPoint1 ? lerp(0, 80, clamp(lt / (tPoint1 || 1))) : 80 + clamp((lt - tPoint1) / 2) * 3;
@@ -48,7 +51,7 @@ export function buildShots(script = {}) {
           UniversalKit.hero(DIAG_CX, DIAG_CY, theme, lt, metricStr);
         }
 
-        if (lt > 0.4) K.tag(tag1, DIAG_CX, 355, DIAG_CX, DIAG_CY - 250, 24, '#0E1A2B', C.cyan);
+        if (lt > 0.4) K.tag(tag1, DIAG_CX, 355, DIAG_CX, DIAG_CY - 250, 24, '#0E1A2B', ACC);
         if (lt > 1.2) K.tag(tag2, DIAG_CX, 1140, DIAG_CX, DIAG_CY + 250, 24, '#0E1A2B', C.yellow);
       }
     });
@@ -64,15 +67,15 @@ export function buildShots(script = {}) {
     add({
       id: 'S02', at: st, cam: [DIAG_CX, DIAG_CY],
       draw(lt) {
-        ctx.fillStyle = '#0B1524'; ctx.fillRect(0, 0, W, H);
-        K.drawGrid(0.10, C.cyan);
-        K.pill(badge, DIAG_CX, 280, 28, C.navy, C.white);
+        ctx.fillStyle = BG2; ctx.fillRect(0, 0, W, H);
+        K.drawGrid(0.10, ACC);
+        K.pill(badge, DIAG_CX, 280, 28, BG1, C.white);
         if (theme === 'battery') {
           BatteryKit.linearSupplyMyth(DIAG_CX, DIAG_CY + 20, 0.95, clamp(lt / 3.6));
         } else {
           UniversalKit.myth(DIAG_CX, DIAG_CY, theme, lt);
         }
-        K.pill(sub, DIAG_CX, 1140, 26, '#0E1A2B', C.cyan);
+        K.pill(sub, DIAG_CX, 1140, 26, '#0E1A2B', ACC);
       }
     });
     cue(st, 'whoosh'); cue(st + tFlow, 'bubbles', { dur: 1.8 });

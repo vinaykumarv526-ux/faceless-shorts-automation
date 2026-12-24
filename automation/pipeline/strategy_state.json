@@ -1,0 +1,71 @@
+{
+  "active_method": "WHAT_IF_SURVIVAL_3D",
+  "method_rotation": [
+    "WHAT_IF_SURVIVAL_3D",
+    "UNSOLVED_MYSTERY_NOIR",
+    "MYTH_BUSTING_XRAY",
+    "ARCHITECTURAL_9CUT_RAPID"
+  ],
+  "method_profiles": {
+    "WHAT_IF_SURVIVAL_3D": {
+      "label": "High-Stakes What-If Survival & Human Body",
+      "voice": "am_puck",
+      "speed": 1.18,
+      "bg_color": "#160B12",
+      "bg_color2": "#0F080D",
+      "accent_color": "#F97316"
+    },
+    "UNSOLVED_MYSTERY_NOIR": {
+      "label": "Dark Real-World Mysteries & Anomalies",
+      "voice": "am_onyx",
+      "speed": 1.13,
+      "bg_color": "#0A0A12",
+      "bg_color2": "#120918",
+      "accent_color": "#F43F5E"
+    },
+    "MYTH_BUSTING_XRAY": {
+      "label": "Contrarian Myth-Buster X-Ray",
+      "voice": "am_michael",
+      "speed": 1.16,
+      "bg_color": "#071717",
+      "bg_color2": "#0B201E",
+      "accent_color": "#10B981"
+    },
+    "ARCHITECTURAL_9CUT_RAPID": {
+      "label": "Precision Engineering 9-Cut Blueprint",
+      "voice": "am_michael",
+      "speed": 1.12,
+      "bg_color": "#0E1A2B",
+      "bg_color2": "#0B1524",
+      "accent_color": "#38BDF8"
+    }
+  },
+  "method_started_utc": "2026-12-24T19:30:00Z",
+  "generation": 2,
+  "thresholds": {
+    "min_evaluated_videos": 4,
+    "min_age_hours": 24,
+    "min_interval_hours": 72,
+    "keep_min_avg_views": 50,
+    "keep_min_max_views": 250,
+    "keep_min_sub_gain": 2
+  },
+  "last_observation_utc": "2026-12-24T19:30:00Z",
+  "last_channel_snapshot": {
+    "views": 58,
+    "subscribers": 0,
+    "videos": 89
+  },
+  "history": [
+    {
+      "observed_utc": "2026-12-24T19:30:00Z",
+      "evaluated_method": "ARCHITECTURAL_9CUT_RAPID",
+      "decision": "SWITCH_METHOD",
+      "next_method": "WHAT_IF_SURVIVAL_3D",
+      "evaluated_count": 15,
+      "avg_views": 0.2,
+      "max_views": 1,
+      "reason": "Near-zero Shorts Shelf reach (avg=0.2 across 15 videos, 58 total views on 89 uploads). Pivoting from 3/day architectural blueprints to 1/day high-stakes What-If Survival hooks."
+    }
+  ]
+}

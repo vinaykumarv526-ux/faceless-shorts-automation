@@ -24,24 +24,18 @@ def run_cmd(cmd, cwd=None):
 def get_target_slots(now_utc=None):
     if now_utc is None:
         now_utc = datetime.now(timezone.utc)
-    
+
     slots = []
-    # Day 0 (today), Day 1 (tomorrow), Day 2 (day after tomorrow)
+    # 1 Peak Short/day (Day 0, Day 1, Day 2) so YouTube Shorts Shelf isn't flooded
     for day_offset in [0, 1, 2]:
         target_date = (now_utc + timedelta(days=day_offset)).date()
-        weekday = target_date.weekday() # 5=Sat, 6=Sun
-        is_weekend = weekday >= 5
-
-        if is_weekend:
-            times = [(15, 0), (19, 30), (23, 59)]
-        else:
-            times = [(13, 30), (18, 0), (23, 0)]
+        is_weekend = target_date.weekday() >= 5
+        times = [(19, 30)] if is_weekend else [(23, 0)]
 
         for i, (hour, minute) in enumerate(times, 1):
             slot_dt = datetime(target_date.year, target_date.month, target_date.day, hour, minute, tzinfo=timezone.utc)
-            # Only keep slots in future (at least 15 min from now)
             if slot_dt > now_utc + timedelta(minutes=15):
-                slot_id = f"{target_date.strftime('%Y-%m-%d')}_slot{i}"
+                slot_id = f"{target_date.strftime('%Y-%m-%d')}_peak{i}"
                 slots.append({
                     "id": slot_id,
                     "date": str(target_date),
@@ -51,6 +45,19 @@ def get_target_slots(now_utc=None):
                 })
 
     return slots
+
+
+def load_active_strategy():
+    strat_file = PIPELINE_DIR / "strategy_state.json"
+    if strat_file.exists():
+        try:
+            strat = json.loads(strat_file.read_text(encoding="utf-8"))
+            method = strat.get("active_method", "WHAT_IF_SURVIVAL_3D")
+            profile = strat.get("method_profiles", {}).get(method, {})
+            return method, profile
+        except Exception:
+            pass
+    return "WHAT_IF_SURVIVAL_3D", {}
 
 def build_short(topic, output_mp4):
     slot_id = output_mp4.stem
@@ -166,12 +173,23 @@ def maintain_schedule_buffer(max_to_schedule=1):
     from thumb_generator import generate_thumbnail
     from fresh_topics import get_next_fresh_topic
 
+    active_method, profile = load_active_strategy()
     slots_to_process = unfilled_slots[:max_to_schedule]
-    print(f"Scheduling {len(slots_to_process)} slot(s) using Architectural Retention Loop (Guaranteed Fresh Content)...")
+    print(f"Scheduling {len(slots_to_process)} slot(s) via [{active_method}] (1/day peak pacing)...")
 
     for slot in slots_to_process:
-        # Guarantee 100% fresh, non-repeated topic
-        topic = get_next_fresh_topic(state, topics)
+        # Guarantee 100% fresh, non-repeated topic matched to active strategy
+        topic = get_next_fresh_topic(state, topics, active_method=active_method)
+        if profile:
+            bp = topic.setdefault("blueprint", {})
+            bp.setdefault("bg_color", profile.get("bg_color"))
+            bp.setdefault("bg_color2", profile.get("bg_color2"))
+            bp.setdefault("accent_color", profile.get("accent_color"))
+            sc = topic.setdefault("script", {})
+            if profile.get("voice"):
+                sc["voice"] = profile["voice"]
+            if profile.get("speed"):
+                sc["speed"] = profile["speed"]
         
         # Record usage immediately
         used_topic_ids.add(topic["id"])
@@ -212,7 +230,8 @@ def maintain_schedule_buffer(max_to_schedule=1):
         scheduled_slots[slot["id"]] = {
             "topic_id": topic["id"],
             "title": topic["title"],
-            "style": "architectural-2d-loop",
+            "style": f"retention-9cut-{active_method.lower()}",
+            "method": active_method,
             "publish_at": slot["iso"],
             "youtube_id": yt_id,
             "facebook_id": fb_id,
