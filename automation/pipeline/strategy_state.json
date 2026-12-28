@@ -1,5 +1,5 @@
 {
-  "active_method": "WHAT_IF_SURVIVAL_3D",
+  "active_method": "UNSOLVED_MYSTERY_NOIR",
   "method_rotation": [
     "WHAT_IF_SURVIVAL_3D",
     "UNSOLVED_MYSTERY_NOIR",
@@ -40,8 +40,8 @@
       "accent_color": "#38BDF8"
     }
   },
-  "method_started_utc": "2026-12-24T19:30:00Z",
-  "generation": 2,
+  "method_started_utc": "2026-12-28T00:44:45Z",
+  "generation": 3,
   "thresholds": {
     "min_evaluated_videos": 4,
     "min_age_hours": 24,
@@ -50,11 +50,11 @@
     "keep_min_max_views": 250,
     "keep_min_sub_gain": 2
   },
-  "last_observation_utc": "2026-12-24T19:30:00Z",
+  "last_observation_utc": "2026-12-28T00:44:45Z",
   "last_channel_snapshot": {
-    "views": 58,
+    "views": 60,
     "subscribers": 0,
-    "videos": 89
+    "videos": 95
   },
   "history": [
     {
@@ -66,6 +66,18 @@
       "avg_views": 0.2,
       "max_views": 1,
       "reason": "Near-zero Shorts Shelf reach (avg=0.2 across 15 videos, 58 total views on 89 uploads). Pivoting from 3/day architectural blueprints to 1/day high-stakes What-If Survival hooks."
+    },
+    {
+      "observed_utc": "2026-12-28T00:44:45Z",
+      "evaluated_method": "WHAT_IF_SURVIVAL_3D",
+      "decision": "SWITCH_METHOD",
+      "next_method": "UNSOLVED_MYSTERY_NOIR",
+      "evaluated_count": 5,
+      "avg_views": 0,
+      "max_views": 0,
+      "view_delta": 2,
+      "sub_delta": 0,
+      "reason": "Low reach on WHAT_IF_SURVIVAL_3D across 5 videos (avg=0.0 < 50, max=0 < 250). Auto-switching to UNSOLVED_MYSTERY_NOIR."
     }
   ]
 }
