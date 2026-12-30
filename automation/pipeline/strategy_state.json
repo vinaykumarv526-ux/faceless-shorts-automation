@@ -16,12 +16,12 @@
       "accent_color": "#F97316"
     },
     "UNSOLVED_MYSTERY_NOIR": {
-      "label": "Dark Real-World Mysteries & Anomalies",
+      "label": "Vivid Crimson Noir Mysteries & Anomalies",
       "voice": "am_onyx",
-      "speed": 1.13,
-      "bg_color": "#0A0A12",
-      "bg_color2": "#120918",
-      "accent_color": "#F43F5E"
+      "speed": 1.18,
+      "bg_color": "#090614",
+      "bg_color2": "#1F0A24",
+      "accent_color": "#FF2E63"
     },
     "MYTH_BUSTING_XRAY": {
       "label": "Contrarian Myth-Buster X-Ray",
