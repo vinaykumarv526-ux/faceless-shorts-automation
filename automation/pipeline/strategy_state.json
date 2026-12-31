@@ -50,11 +50,11 @@
     "keep_min_max_views": 250,
     "keep_min_sub_gain": 2
   },
-  "last_observation_utc": "2026-12-28T00:44:45Z",
+  "last_observation_utc": "2026-12-31T01:32:08Z",
   "last_channel_snapshot": {
-    "views": 60,
+    "views": 62,
     "subscribers": 0,
-    "videos": 95
+    "videos": 98
   },
   "history": [
     {
@@ -78,6 +78,18 @@
       "view_delta": 2,
       "sub_delta": 0,
       "reason": "Low reach on WHAT_IF_SURVIVAL_3D across 5 videos (avg=0.0 < 50, max=0 < 250). Auto-switching to UNSOLVED_MYSTERY_NOIR."
+    },
+    {
+      "observed_utc": "2026-12-31T01:32:08Z",
+      "evaluated_method": "UNSOLVED_MYSTERY_NOIR",
+      "decision": "WAIT_FOR_DATA",
+      "next_method": "UNSOLVED_MYSTERY_NOIR",
+      "evaluated_count": 2,
+      "avg_views": 0,
+      "max_views": 0,
+      "view_delta": 2,
+      "sub_delta": 0,
+      "reason": "Only 2 public video(s) >= 24h old for UNSOLVED_MYSTERY_NOIR (need 4). Continuing test."
     }
   ]
 }
